@@ -41,7 +41,7 @@ class EventBookingRepositoryImpl @Inject constructor(
         return eventBookingDao.getAllEvents()
     }
 
-    override suspend fun deleteEventBooking(slotId: String) {
-        eventBookingDao.deleteEvent(slotId)
+    override suspend fun deleteEventBooking(id: Long) {
+        eventBookingDao.deleteEvent(id)
     }
 }

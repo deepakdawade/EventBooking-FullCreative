@@ -1,9 +1,11 @@
 package com.example.eventbookingfullcreative.ui.screen.home
 
 import com.example.eventbookingfullcreative.data.local.entiity.EventBookingEntity
+import com.example.eventbookingfullcreative.domain.DeleteEventBookingUseCase
 import com.example.eventbookingfullcreative.domain.ObserveEventBookings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -21,6 +23,8 @@ class HomeViewModelTest {
 
     @Mock
     private lateinit var mockObserveEventBookings: ObserveEventBookings
+    @Mock
+    private lateinit var deleteEventBookingUseCase: DeleteEventBookingUseCase
 
     private lateinit var viewModel: HomeViewModel
 
@@ -44,9 +48,10 @@ class HomeViewModelTest {
     fun `test initial uiState has empty events list`() = runTest {
         // Arrange
         whenever(mockObserveEventBookings.invoke()).thenReturn(flowOf(emptyList()))
+        whenever(deleteEventBookingUseCase.invoke(1L)).thenReturn(emptyFlow())
 
         // Act
-        viewModel = HomeViewModel(mockObserveEventBookings)
+        viewModel = HomeViewModel(mockObserveEventBookings,deleteEventBookingUseCase)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Assert
@@ -75,7 +80,7 @@ class HomeViewModelTest {
         whenever(mockObserveEventBookings.invoke()).thenReturn(flowOf(events))
 
         // Act
-        viewModel = HomeViewModel(mockObserveEventBookings)
+        viewModel = HomeViewModel(mockObserveEventBookings,deleteEventBookingUseCase)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Assert
@@ -101,7 +106,7 @@ class HomeViewModelTest {
         whenever(mockObserveEventBookings.invoke()).thenReturn(flowOf(listOf(entity)))
 
         // Act
-        viewModel = HomeViewModel(mockObserveEventBookings)
+        viewModel = HomeViewModel(mockObserveEventBookings,deleteEventBookingUseCase)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Assert
@@ -118,7 +123,7 @@ class HomeViewModelTest {
         whenever(mockObserveEventBookings.invoke()).thenReturn(flowOf(emptyList()))
 
         // Act
-        viewModel = HomeViewModel(mockObserveEventBookings)
+        viewModel = HomeViewModel(mockObserveEventBookings,deleteEventBookingUseCase)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Assert
@@ -154,7 +159,7 @@ class HomeViewModelTest {
         whenever(mockObserveEventBookings.invoke()).thenReturn(flowOf(events))
 
         // Act
-        viewModel = HomeViewModel(mockObserveEventBookings)
+        viewModel = HomeViewModel(mockObserveEventBookings,deleteEventBookingUseCase)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Assert

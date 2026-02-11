@@ -10,6 +10,7 @@ data class HomeUiState(
 
 @Immutable
 data class Event(
+    val id: Long,
     val slotId: String,
     val customerName: String,
     val phoneNumber: String,

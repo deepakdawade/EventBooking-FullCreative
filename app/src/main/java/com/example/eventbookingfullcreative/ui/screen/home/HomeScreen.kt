@@ -92,7 +92,7 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(uiState.events) {
-                        EventCard(event = it, onDeleteEvent = { viewModel.deleteEvent(it.slotId) })
+                        EventCard(event = it, onDeleteEvent = { viewModel.deleteEvent(it.id) })
                     }
                 }
             }

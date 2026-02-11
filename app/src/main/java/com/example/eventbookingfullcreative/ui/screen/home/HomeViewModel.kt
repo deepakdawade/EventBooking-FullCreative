@@ -32,6 +32,7 @@ class HomeViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(events = eventList.map {
                         Event(
+                            id = it.id,
                             slotId = it.slotId,
                             customerName = it.customerName,
                             phoneNumber = it.phoneNumber,
@@ -43,9 +44,9 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun deleteEvent(slotId: String) {
+    fun deleteEvent(id: Long) {
         viewModelScope.launch {
-            deleteEventBookingUseCase.invoke(slotId).collect()
+            deleteEventBookingUseCase.invoke(id).collect()
         }
     }
 }
