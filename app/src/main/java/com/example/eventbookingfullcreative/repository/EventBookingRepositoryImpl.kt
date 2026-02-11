@@ -5,6 +5,7 @@ import com.example.eventbookingfullcreative.data.local.entiity.EventBookingEntit
 import com.example.eventbookingfullcreative.data.remote.EventBookingApiService
 import com.example.eventbookingfullcreative.data.remote.model.request.CreateEventApiRequest
 import com.example.eventbookingfullcreative.data.remote.model.response.AvailableSlotApiResponse
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -16,13 +17,15 @@ class EventBookingRepositoryImpl @Inject constructor(
 ): EventBookingRepository {
 
     override suspend fun getAvailableSlots(): List<AvailableSlotApiResponse> {
+        delay(2000) // mock delay
         val response =  apiService.getAvailableSlots()
         return response.dataOrThrow.orEmpty()
     }
 
-    override suspend fun createEvent(event: CreateEventApiRequest): Boolean {
+    override suspend fun createEvent(event: CreateEventApiRequest): String {
+        delay(2000) // mock delay
         val response = apiService.createEvent(event)
-        if (response.isSuccess) {
+        return if (response.isSuccess) {
             val eventEntity = EventBookingEntity(
                 slotId = event.slotId,
                 customerName = event.customerName,
@@ -30,9 +33,8 @@ class EventBookingRepositoryImpl @Inject constructor(
                 slotTime = event.slotTime
             )
             eventBookingDao.insertEvent(eventEntity)
-
-        }
-        return response.isSuccess
+            response.message.orEmpty()
+        }else throw IllegalStateException("Something went wrong please try again")
     }
 
     override fun getAllEventBookings(): Flow<List<EventBookingEntity>> {

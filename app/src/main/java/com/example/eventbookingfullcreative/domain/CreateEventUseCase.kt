@@ -8,8 +8,8 @@ import javax.inject.Singleton
 @Singleton
 class CreateEventUseCase @Inject constructor(
     private val repository: EventBookingRepository
-) : BaseInvokeUseCase<CreateEventApiRequest, Boolean>() {
-    override suspend fun doWork(params: CreateEventApiRequest): Boolean {
+) : BaseInvokeUseCase<CreateEventApiRequest, String>() {
+    override suspend fun doWork(params: CreateEventApiRequest): String {
         return repository.createEvent(params)
     }
 }

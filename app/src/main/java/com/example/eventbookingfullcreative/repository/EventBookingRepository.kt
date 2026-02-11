@@ -9,7 +9,7 @@ interface EventBookingRepository {
 
     suspend fun getAvailableSlots(): List<AvailableSlotApiResponse>
 
-    suspend fun createEvent(event: CreateEventApiRequest): Boolean
+    suspend fun createEvent(event: CreateEventApiRequest): String
 
     fun getAllEventBookings(): Flow<List<EventBookingEntity>>
 

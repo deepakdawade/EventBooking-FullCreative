@@ -6,16 +6,10 @@ import kotlinx.coroutines.withTimeout
 import kotlin.time.Duration.Companion.minutes
 
 abstract class BaseInvokeUseCase<in P, R> {
-    operator fun invoke(params: P): Flow<Resource<R>> {
+    operator fun invoke(params: P): Flow<R> {
         return flow {
             withTimeout(defaultTimeoutMs) {
-                emit(Resource.Loading)
-                try {
-                    val result = doWork(params)
-                    emit(Resource.Success(result))
-                } catch (e: Exception) {
-                    emit(Resource.Error(e))
-                }
+                emit(doWork(params))
             }
         }
     }

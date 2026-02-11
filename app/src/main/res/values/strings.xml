@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Event Booking (Full Creative)</string>
+    <string name="message_no_events_booked">No events booked yet. Tap the + button to book an event.</string>
+    <string name="phone_number">Phone number</string>
+    <string name="time">Time: %1$s</string>
+    <string name="slot_selection_title">Select Time Slot</string>
+    <string name="error">Error: %1$s</string>
+    <string name="retry">Retry</string>
+    <string name="available_time_slots">Available Time Slots</string>
+    <string name="next">Next</string>
+    <string name="book_event">Book Event</string>
+    <string name="event_booked_successfully">Event booked successfully!</string>
+    <string name="phone_number_required">Phone number is required</string>
+    <string name="invalid_phone_number">Invalid phone number</string>
+    <string name="customer_name_required">Customer name required</string>
+    <string name="invalid_name">Invalid customer name</string>
 </resources>
