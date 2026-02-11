@@ -14,4 +14,8 @@
     <string name="invalid_phone_number">Invalid phone number</string>
     <string name="customer_name_required">Customer name required</string>
     <string name="invalid_name">Invalid customer name</string>
+    <string name="booking_successful">Booking Successful!</string>
+    <string name="booking_failed">Booking Failed</string>
+    <string name="booking_failed_try_again">Something went wrong. Please try again.</string>
+    <string name="redirecting_to_home">Redirecting to home...</string>
 </resources>

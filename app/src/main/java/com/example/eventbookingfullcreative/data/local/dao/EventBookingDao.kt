@@ -15,8 +15,8 @@ interface EventBookingDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertEvent(event: EventBookingEntity): Long
 
-    @Query("DELETE FROM event_booking WHERE id = :eventId")
-    suspend fun deleteEvent(eventId: Long)
+    @Query("DELETE FROM event_booking WHERE slotId = :eventId")
+    suspend fun deleteEvent(eventId: String)
 
     @Query("DELETE FROM event_booking")
     suspend fun deleteAllEvents()

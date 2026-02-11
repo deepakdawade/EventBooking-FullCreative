@@ -5,6 +5,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.example.eventbookingfullcreative.ui.screen.bookingresult.BookingResultScreen
 import com.example.eventbookingfullcreative.ui.screen.customerdetail.CustomerDetailsScreen
 import com.example.eventbookingfullcreative.ui.screen.home.HomeScreen
 import com.example.eventbookingfullcreative.ui.screen.slotselection.SlotSelectionScreen
@@ -23,6 +25,12 @@ sealed interface EventBookingRoutes {
         val name: String,
         val startTime: String,
         val endTime: String
+    ) : EventBookingRoutes
+
+    @Serializable
+    data class BookingResult(
+        val isSuccess: Boolean,
+        val message: String = ""
     ) : EventBookingRoutes
 }
 
@@ -60,15 +68,31 @@ internal fun EventBookingNavigation(modifier: Modifier = Modifier) {
             )
         }
 
-        composable<EventBookingRoutes.CustomerDetails> { backStackEntry ->
+        composable<EventBookingRoutes.CustomerDetails> { _ ->
             CustomerDetailsScreen(
-                onBookingSuccess = {
-                    navController.navigate(EventBookingRoutes.Home) {
-                        popUpTo(EventBookingRoutes.Home) { inclusive = true }
-                    }
+                onBookingSuccess = { isSuccess, message ->
+                    navController.navigate(
+                        EventBookingRoutes.BookingResult(
+                            isSuccess = isSuccess,
+                            message = message
+                        )
+                    )
                 },
                 onBackClick = {
                     navController.popBackStack()
+                }
+            )
+        }
+
+        composable<EventBookingRoutes.BookingResult> { backStackEntry ->
+            val args = backStackEntry.toRoute<EventBookingRoutes.BookingResult>()
+            BookingResultScreen(
+                isSuccess = args.isSuccess,
+                message = args.message,
+                onHomeClick = {
+                    navController.navigate(EventBookingRoutes.Home) {
+                        popUpTo(EventBookingRoutes.Home) { inclusive = true }
+                    }
                 }
             )
         }

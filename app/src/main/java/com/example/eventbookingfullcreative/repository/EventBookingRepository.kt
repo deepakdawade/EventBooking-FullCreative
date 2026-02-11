@@ -13,5 +13,5 @@ interface EventBookingRepository {
 
     fun getAllEventBookings(): Flow<List<EventBookingEntity>>
 
-    suspend fun deleteEventBooking(eventId: Long)
+    suspend fun deleteEventBooking(slotId: String)
 }

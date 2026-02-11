@@ -8,8 +8,8 @@ import javax.inject.Singleton
 @Singleton
 class DeleteEventBookingUseCase @Inject constructor(
     private val repository: EventBookingRepository
-) : BaseInvokeUseCase<Long, Unit>() {
-    override suspend fun doWork(params: Long) {
+) : BaseInvokeUseCase<String, Unit>() {
+    override suspend fun doWork(params: String) {
         repository.deleteEventBooking(params)
     }
 }

@@ -175,7 +175,8 @@ private fun SlotCard(
                 color = if (isSelected)
                     MaterialTheme.colorScheme.onPrimary
                 else
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                minLines = 2
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(

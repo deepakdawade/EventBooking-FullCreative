@@ -11,5 +11,5 @@ data class ServerResponse<T>(
     val data: T? = null
 ) {
     val isSuccess = status == "success"
-    val dataOrThrow = if(isSuccess) data else throw IllegalStateException(message)
+    val dataOrThrow: T? by lazy { if(isSuccess) data else error(message.orEmpty()) }
 }
