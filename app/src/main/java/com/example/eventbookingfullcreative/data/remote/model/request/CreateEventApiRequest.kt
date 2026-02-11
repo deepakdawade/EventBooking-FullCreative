@@ -6,5 +6,6 @@ import kotlinx.serialization.Serializable
 data class CreateEventApiRequest(
     val customerName: String,
     val phoneNumber: String,
-    val slotId: String
+    val slotId: String,
+    val slotTime: String = ""
 )
